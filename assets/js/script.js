@@ -160,6 +160,21 @@ for (let i = 0; i < formInputs.length; i++) {
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
 
+const syncPageFromHash = function () {
+  const hash = location.hash.replace("#", "");
+  const pageName = hash || "about";
+
+  pages.forEach((page) => {
+    const isMatch = page.dataset.page === pageName;
+    page.classList.toggle("active", isMatch);
+  });
+
+  navigationLinks.forEach((link) => {
+    const linkPage = link.dataset.page || link.textContent.trim().toLowerCase().replace(/\s+/g, "-");
+    link.classList.toggle("active", linkPage === pageName);
+  });
+};
+
 // add event to all nav link
 for (let i = 0; i < navigationLinks.length; i++) {
   navigationLinks[i].addEventListener("click", function () {
@@ -175,6 +190,10 @@ for (let i = 0; i < navigationLinks.length; i++) {
       link.classList.toggle("active", linkPage === pageName);
     });
 
+    history.replaceState(null, "", `#${pageName}`);
     window.scrollTo(0, 0);
   });
 }
+
+window.addEventListener("hashchange", syncPageFromHash);
+syncPageFromHash();

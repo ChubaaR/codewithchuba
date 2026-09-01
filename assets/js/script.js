@@ -154,6 +154,20 @@ for (let i = 0; i < formInputs.length; i++) {
   });
 }
 
+// Handle form submission
+if (form) {
+  form.addEventListener("submit", function (e) {
+    const originalText = formBtn.querySelector("span").textContent;
+    formBtn.querySelector("span").textContent = "Sending...";
+    formBtn.disabled = true;
+
+    // Formspree will handle the rest automatically
+    // After submission, it redirects or shows success message
+  });
+}
+
+
+
 
 
 // page navigation variables
